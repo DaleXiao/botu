@@ -7,6 +7,8 @@ compatibility_flags = ["nodejs_compat"]
 # LLM_SERVICE_TOKEN = worker secret (wrangler secret put LLM_SERVICE_TOKEN --name botu-job-runner, zero echo)
 [vars]
 LLM_GATEWAY_URL = "https://api-llm.openclawd.co"
+# Service pause (Dale 2026-12-13): upstream model API paused; flip to "false" to resume.
+SERVICE_PAUSED = "true"
 
 [[kv_namespaces]]
 binding = "BOTU_RL"

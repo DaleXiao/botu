@@ -16,6 +16,10 @@ import {
 } from '../../lib/jobcore.js';
 
 export async function onRequestPost({ request, env }) {
+  // Service pause guard (Dale 2026-12-13): upstream model API paused; site stays online, generation suspended.
+  if (env.SERVICE_PAUSED === 'true') {
+    return json({ error: 'service_paused', message: 'AI 功能暂停中（上游模型服务维护）' }, 503);
+  }
   let body;
   try {
     body = await request.json();

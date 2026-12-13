@@ -6,6 +6,8 @@ compatibility_flags = ["nodejs_compat"]
 # Gateway directive (Dale 2026-09-22 19:42): all image generation goes through the api-llm gateway (same value as icon-forge)
 [vars]
 LLM_GATEWAY_URL = "https://api-llm.openclawd.co"
+# Service pause (Dale 2026-12-13): upstream model API paused; flip to "false" to resume.
+SERVICE_PAUSED = "true"
 
 [[kv_namespaces]]
 binding = "BOTU_RL"
